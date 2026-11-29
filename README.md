@@ -55,7 +55,7 @@ In clipboard history: arrows to move, Return to copy, ⌥Return / Alt+Enter to p
 3. Pause or stop from the panel, from the timer in the macOS menu bar, or from the small floating bar and tray icon on Windows.
 4. The video is on your Desktop, named like `buddi recording 2026-11-30 at 14.05.09.mp4`.
 
-There are no settings: videos are H.264 MP4 at 30 frames a second, up to **1440p** (smaller screens and areas are not enlarged), **without sound**. The panel and its controls are left out of the video. A recording is saved if you quit, lock the screen or the computer sleeps, and one cut off by a crash is recovered, all but its last few seconds, the next time buddi starts. Recording uses the system's own screen capture and video encoder (in hardware where the computer has it), and nothing runs when you are not recording.
+There are no settings: videos are H.264 MP4 at 30 frames a second, up to **1440p** (smaller screens and areas are not enlarged), **without sound**. The panel and its controls are left out of the video. A recording is saved if you quit, lock the screen or the computer sleeps, and one cut off by a crash is recovered, all but its last few seconds, the next time buddi starts. If a video can't be saved (a full disk, for example), the recording is kept and saving is tried again at the next start. Recording uses the system's own screen capture and video encoder (in hardware where the computer has it), and nothing runs when you are not recording.
 
 ## Appearance
 
