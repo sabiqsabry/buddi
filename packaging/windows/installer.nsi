@@ -39,7 +39,7 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${PUBLISHER}. All rights reserved."
 !define MUI_ICON "..\..\assets\windows\buddi.ico"
 !define MUI_UNICON "..\..\assets\windows\buddi.ico"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\buddi.exe"
-!define MUI_FINISHPAGE_RUN_PARAMETERS '--show ""'
+!define MUI_FINISHPAGE_RUN_PARAMETERS "--show"
 !define MUI_FINISHPAGE_RUN_TEXT "Open buddi"
 
 !insertmacro MUI_PAGE_DIRECTORY
@@ -61,7 +61,7 @@ Section "buddi"
   File "${BINARIES}\buddi.exe"
   File "..\..\THIRD_PARTY_NOTICES.md"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortcut "$SMPROGRAMS\buddi.lnk" "$INSTDIR\buddi.exe" '--show ""'
+  CreateShortcut "$SMPROGRAMS\buddi.lnk" "$INSTDIR\buddi.exe" "--show"
 
   WriteRegStr HKCU "${UNINSTALL}" "DisplayName" "buddi"
   WriteRegStr HKCU "${UNINSTALL}" "DisplayVersion" "${VERSION}"
