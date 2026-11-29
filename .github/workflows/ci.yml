@@ -1,0 +1,82 @@
+# Checks, tests and packages both platforms. Release builds reuse it.
+# The shared panel code is tested in blankr.'s own workflow; here it is built into buddi
+# and driven from outside with blankr.'s script, taken from the pinned commit.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST: "1.90"
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST" --profile minimal --component clippy,rustfmt \
+            --target aarch64-apple-darwin,x86_64-apple-darwin
+          rustup default "$RUST"
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo clippy --all-targets --locked --features test-hooks -- -D warnings
+      - name: Build the universal app and disk image
+        run: scripts/build-macos.sh --universal --dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buddi-macos
+          path: dist/*.dmg
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST" --profile minimal --component clippy
+          rustup default "$RUST"
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Build the test copy
+        run: cargo build --locked --features test-hooks
+      - name: Drive the app
+        shell: pwsh
+        run: |
+          $packages = (cargo metadata --format-version 1 --locked | ConvertFrom-Json).packages
+          $manifest = ($packages | Where-Object name -eq "blankr-panel").manifest_path
+          $shared = Split-Path (Split-Path (Split-Path $manifest))
+          & "$shared/scripts/test-windows.ps1" -PanelOnly -PanelExecutable target/debug/buddi.exe `
+            -ProductId com.buddi.app -ProductName buddi -DataFolder buddi -Output test-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test-results
+          path: |
+            test-results/*.png
+            test-results/*.txt
+      - name: Install NSIS if the machine lacks it
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis --no-progress -y }
+      - name: Build the installer and portable zip
+        run: pwsh scripts/build-windows.ps1
+      - name: Install, update and uninstall
+        run: pwsh scripts/test-windows-installer.ps1 -Setup dist/buddi-Windows-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buddi-windows
+          path: |
+            dist/*.exe
+            dist/*.zip
+          if-no-files-found: error

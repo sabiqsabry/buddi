@@ -1,0 +1,101 @@
+<p align="center">
+  <img src="assets/brand/buddi-icon-192.png" width="96" alt="buddi">
+</p>
+
+# buddi
+
+A small productivity companion in your **macOS** menu bar or **Windows** system tray: quick notes, clipboard history, a system monitor and a few utilities. Written in Rust, using each system's own controls.
+
+buddi is the panel from [blankr.](https://github.com/sabiqsabry/blankr) as an app of its own, without the text editor. The two share their code, so they get the same improvements.
+
+## Download
+
+| | |
+|---|---|
+| macOS 13 or later (Apple silicon and Intel) | [buddi-macOS.dmg](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-macOS.dmg) |
+| Windows 10 or 11 (64-bit) | [buddi-Windows-Setup.exe](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-Setup.exe) |
+
+**First launch.** The builds are not signed with a paid developer certificate, so both systems warn once.
+
+- macOS: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+- Windows: in the blue SmartScreen box click **More info → Run anyway**.
+
+## The panel
+
+Click the buddi icon to open it. It stays open while you work in other windows, and closes when you click the icon again, press Esc, or click another menu bar or tray item.
+
+| Tab | What it does |
+|---|---|
+| **Quick Notes** | Notes that save as you type. |
+| **Clipboard History** | Searchable history of text, images and files, with pins, limits and excluded apps. Off until you turn it on. |
+| **System Monitor** | Processor, memory, network, storage, graphics, battery, temperature and system details, with gauges and live charts. It reads the computer only while you are looking. |
+| **Other** | **Keep Awake** stops the screen turning off and the computer sleeping on its own. **Cleaning Mode** switches the keyboard (and optionally the pointer) off for up to five minutes while you wipe them. |
+
+| Default shortcut | macOS | Windows |
+|---|---|---|
+| Clipboard history | ⌃⇧⌘V | Ctrl+Alt+Shift+V |
+| Quick notes | ⌃⇧⌘N | Ctrl+Alt+Shift+N |
+
+In clipboard history: arrows to move, Return to copy, ⌥Return / Alt+Enter to paste, ⌘1–9 / Ctrl+1–9 to pick, ⌥P / Alt+P to pin.
+
+**Cleaning Mode ends** when you hold both ⌘ keys (macOS) or both Shift keys (Windows) for three seconds, when its time runs out, or when the screen locks or sleeps.
+
+## Appearance
+
+Choose **System**, **Light** or **Dark** in settings. The **Glass** slider sets how much shows through the whole panel, tinted white in light and black in dark; 0% is solid pure white or black. The tint never goes away completely, so text stays readable.
+
+| System | What you see |
+|---|---|
+| macOS 26 and later | Apple's Liquid Glass |
+| macOS 13 to 15 | A frosted blur |
+| Windows 11, 22H2 and later | Windows' frosted material |
+| Windows 10 and earlier Windows 11 | Solid |
+
+It stays solid while **Reduce transparency** (macOS) is on, or while **Transparency effects** are off or high contrast is on (Windows).
+
+## What the system monitor can show
+
+Computers differ in what they report, and the panel says **Not available** rather than guess. macOS has no public interface for temperatures, so they appear only where the sensors can be read. Many Windows PCs report no temperature at all without extra drivers, which buddi does not install.
+
+## Privacy
+
+Everything stays on your computer; buddi makes no network connections. Clipboard history skips copies that apps mark as private, password managers, and text that looks like a password or access key. That last check is a safety net and cannot catch everything. History is stored unencrypted in your user folder, readable only by your account.
+
+| | macOS | Windows |
+|---|---|---|
+| Notes, history and settings | `~/Library/Application Support/buddi` and `defaults` domain `com.buddi.app` | `%APPDATA%\buddi` |
+
+## Permissions and limits
+
+| Feature | macOS | Windows |
+|---|---|---|
+| Paste straight from history | Needs **Accessibility** permission | Not into apps run as administrator |
+| Clipboard history | macOS may ask to allow reading the clipboard | No permission needed |
+| Cleaning Mode | Needs **Accessibility** permission. Cannot block the power / Touch ID button; some trackpad gestures may still work | Cannot block Ctrl+Alt+Del, Win+L, the power button or keys handled by the keyboard itself |
+| Keep Awake | Closing the lid or choosing Sleep still sleeps | The same |
+
+Because builds are signed ad hoc, macOS may ask for Accessibility permission again after an update.
+
+## Together with blankr.
+
+You can install both. They keep separate notes, history and settings, and use different shortcuts. If both are recording the clipboard, each keeps its own history; turn one off if you want only one.
+
+## Build
+
+You need [Rust](https://rustup.rs) 1.90 or later.
+
+```bash
+# macOS (needs Xcode's command line tools and actool)
+scripts/build-macos.sh --universal --dmg      # dist/buddi-<version>-macOS.dmg
+```
+
+```powershell
+# Windows (needs the Visual Studio C++ build tools and NSIS)
+pwsh scripts/build-windows.ps1                # dist\buddi-<version>-Windows-Setup.exe
+```
+
+See [how the code is shared](docs/shared-code.md), [the brand](docs/brand.md) and [how to release](docs/releasing.md).
+
+## License and credits
+
+**buddi** by [Sabiq Sabry](https://sabiq.dev) / novusian. Open-source libraries it includes are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

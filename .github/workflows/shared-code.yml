@@ -1,0 +1,32 @@
+# Fails when the panel code in blankr. has moved on and buddi has not, so a fix made
+# there is never quietly missing here. See docs/shared-code.md.
+name: Shared code
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the pinned commit with the newest shared code
+        run: |
+          pinned="$(scripts/shared.sh rev)"
+          branch="$(scripts/shared.sh branch)"
+          git clone --quiet --filter=blob:none --no-checkout --branch "$branch" \
+            https://github.com/sabiqsabry/blankr shared
+          newer="$(git -C shared log --oneline "$pinned..HEAD" -- \
+            crates/core crates/store crates/ui crates/monitor crates/panel)"
+          if [ -n "$newer" ]; then
+            echo "Shared code has changed since ${pinned:0:7}:"
+            echo "$newer"
+            echo "Run scripts/update-shared.sh, test, and push."
+            exit 1
+          fi
+          echo "buddi has the newest shared code (${pinned:0:7})."

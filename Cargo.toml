@@ -1,0 +1,35 @@
+[package]
+name = "buddi"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+authors = ["Sabiq Sabry"]
+license = "MIT"
+publish = false
+
+# The panel itself, shared with blankr. Move to a newer one with scripts/update-shared.sh.
+[dependencies]
+blankr-panel = { git = "https://github.com/sabiqsabry/blankr", rev = "dbe270b9a7d94855850006174950e29d4a271f9f" }
+
+[features]
+# Lets automated tests use a private clipboard and open the panel without taking focus.
+# Never enabled in releases.
+test-hooks = ["blankr-panel/test-hooks"]
+
+# The icon and version details; the condition is about the computer doing the building.
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[workspace]
+
+# The same release profile as blankr.: small first, still fast.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Build-time helpers never ship. Stripping them also breaks them on recent macOS.
+[profile.release.build-override]
+strip = false
