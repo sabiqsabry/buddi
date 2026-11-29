@@ -39,6 +39,8 @@
 	<true/>
 	<key>NSPasteboardUsageDescription</key>
 	<string>buddi keeps the clipboard history you switch on, on this Mac only.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>buddi saves your screen recordings to the Desktop.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 novusian. All rights reserved.</string>
 </dict>

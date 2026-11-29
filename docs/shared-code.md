@@ -6,6 +6,7 @@ buddi and blankr. run the same panel. It is written once, in the [blankr. reposi
 blankr. repository                      buddi repository
   crates/core   crates/store
   crates/ui     crates/monitor
+  crates/recorder
   crates/panel  ◄──────── Cargo.toml: blankr-panel = { git, rev }
   crates/editor (blankr. only)            src/main.rs   blankr_panel::run(&BUDDI)
 ```

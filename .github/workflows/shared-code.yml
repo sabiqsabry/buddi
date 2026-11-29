@@ -22,7 +22,8 @@ jobs:
           git clone --quiet --filter=blob:none --no-checkout --branch "$branch" \
             https://github.com/sabiqsabry/blankr shared
           newer="$(git -C shared log --oneline "$pinned..HEAD" -- \
-            crates/core crates/store crates/ui crates/monitor crates/panel)"
+            crates/core crates/store crates/ui crates/monitor \
+            crates/recorder crates/panel)"
           if [ -n "$newer" ]; then
             echo "Shared code has changed since ${pinned:0:7}:"
             echo "$newer"

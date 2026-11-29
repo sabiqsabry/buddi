@@ -4,7 +4,7 @@
 
 # buddi
 
-A small productivity companion in your **macOS** menu bar or **Windows** system tray: quick notes, clipboard history, a system monitor and a few utilities. Written in Rust, using each system's own controls.
+A small productivity companion in your **macOS** menu bar or **Windows** system tray: quick notes, clipboard history, a system monitor, a screen recorder and a few utilities. Written in Rust, using each system's own controls.
 
 buddi is the panel from [blankr.](https://github.com/sabiqsabry/blankr) as an app of its own, without the text editor. The two share their code, so they get the same improvements.
 
@@ -36,6 +36,7 @@ Click the buddi icon to open it. It stays open while you work in other windows, 
 | **Quick Notes** | Notes that save as you type. |
 | **Clipboard History** | Searchable history of text, images and files, with pins, limits and excluded apps. Off until you turn it on. |
 | **System Monitor** | Processor, memory, network, storage, graphics, battery, temperature and system details, with gauges and live charts. It reads the computer only while you are looking. |
+| **Screen Recorder** | Record the entire screen or a selected area to an MP4 on your Desktop. |
 | **Other** | **Keep Awake** stops the screen turning off and the computer sleeping on its own. **Cleaning Mode** switches the keyboard (and optionally the pointer) off for up to five minutes while you wipe them. |
 
 | Default shortcut | macOS | Windows |
@@ -46,6 +47,15 @@ Click the buddi icon to open it. It stays open while you work in other windows, 
 In clipboard history: arrows to move, Return to copy, ⌥Return / Alt+Enter to paste, ⌘1–9 / Ctrl+1–9 to pick, ⌥P / Alt+P to pin.
 
 **Cleaning Mode ends** when you hold both ⌘ keys (macOS) or both Shift keys (Windows) for three seconds, when its time runs out, or when the screen locks or sleeps.
+
+## Screen Recorder
+
+1. Open the **Screen Recorder** tab. Choose **Entire screen** or **Selected area**, and the display if you have more than one.
+2. Click **Record** (or **Select area**, drag a rectangle, then press Return / Enter).
+3. Pause or stop from the panel, from the timer in the macOS menu bar, or from the small floating bar and tray icon on Windows.
+4. The video is on your Desktop, named like `buddi recording 2026-11-30 at 14.05.09.mp4`.
+
+There are no settings: videos are H.264 MP4 at 30 frames a second, up to **1440p** (smaller screens and areas are not enlarged), **without sound**. The panel and its controls are left out of the video. A recording is saved if you quit, lock the screen or the computer sleeps, and one cut off by a crash is recovered, all but its last few seconds, the next time buddi starts. Recording uses the system's own screen capture and video encoder (in hardware where the computer has it), and nothing runs when you are not recording.
 
 ## Appearance
 
@@ -71,17 +81,19 @@ Everything stays on your computer; buddi makes no network connections. Clipboard
 | | macOS | Windows |
 |---|---|---|
 | Notes, history and settings | `~/Library/Application Support/buddi` and `defaults` domain `com.buddi.app` | `%APPDATA%\buddi` |
+| Screen recordings | Your Desktop (while recording: `Recordings in progress` in the folder above) | The same |
 
 ## Permissions and limits
 
 | Feature | macOS | Windows |
 |---|---|---|
+| Screen Recorder | Needs **Screen & System Audio Recording** permission (then reopen buddi), and asks once to use the Desktop | Windows 10 version 1903 or later. Leaving the panel out of videos needs version 2004; Windows 10 may draw a yellow border around what is recorded |
 | Paste straight from history | Needs **Accessibility** permission | Not into apps run as administrator |
 | Clipboard history | macOS may ask to allow reading the clipboard | No permission needed |
 | Cleaning Mode | Needs **Accessibility** permission. Cannot block the power / Touch ID button; some trackpad gestures may still work | Cannot block Ctrl+Alt+Del, Win+L, the power button or keys handled by the keyboard itself |
 | Keep Awake | Closing the lid or choosing Sleep still sleeps | The same |
 
-Because builds are signed ad hoc, macOS may ask for Accessibility permission again after an update.
+Because builds are signed ad hoc, macOS may ask for the Accessibility and Screen Recording permissions again after an update. If a permission looks switched on but doesn't work, remove the entry in System Settings and add it again.
 
 ## Together with blankr.
 
