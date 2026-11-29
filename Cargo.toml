@@ -9,7 +9,7 @@ publish = false
 
 # The panel itself, shared with blankr. Move to a newer one with scripts/update-shared.sh.
 [dependencies]
-blankr-panel = { git = "https://github.com/sabiqsabry/blankr", rev = "dbe270b9a7d94855850006174950e29d4a271f9f" }
+blankr-panel = { git = "https://github.com/sabiqsabry/blankr", rev = "54d8eb0fb75c4b9a29f68c97ce78a81da5d6674e" }
 
 [features]
 # Lets automated tests use a private clipboard and open the panel without taking focus.
