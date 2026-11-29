@@ -28,7 +28,7 @@ Every panel change must reach both products: change it in blankr., test and push
 ## Checks
 
 ```bash
-cargo clippy --all-targets --locked -- -D warnings
+scripts/cargo.sh clippy --all-targets --locked -- -D warnings
 scripts/build-macos.sh --universal --dmg
 BUDDI_SHARED=<local blankr checkout> scripts/build-macos.sh      # try shared changes first
 BUDDI_TEST_HOOKS=1 BUDDI_BUNDLE_ID=com.buddi.test scripts/build-macos.sh
@@ -36,10 +36,19 @@ BUDDI_TEST_HOOKS=1 BUDDI_BUNDLE_ID=com.buddi.test scripts/build-macos.sh
 
 CI builds both systems and drives the Windows app with the shared `scripts/test-windows.ps1` from the pinned blankr. commit.
 
+## Releases
+
+Visitors download from GitHub Releases, and the owner's website links to the files directly. Follow [docs/releasing.md](docs/releasing.md):
+
+- Version in `Cargo.toml`, notes in `docs/release-notes/vX.Y.Z.md`, CI green on `main`, then push the tag `vX.Y.Z`. The workflow publishes and then verifies the downloads; the release is done when **Verify release** passes.
+- Never rename `buddi-macOS-universal.dmg`, `buddi-Windows-x64-Setup.exe` or `buddi-Windows-x64-portable.zip`: website links depend on them.
+- A change to shared code is finished only when both products are updated, tested and released.
+
 ## Safety
 
 - Test a Mac copy under a separate bundle id. Never change the system appearance, start a real event tap or keyboard hook, take focus or cover the user's work.
 - Test hooks must never ship.
+- Keep downloads and build output inside the project folder (`scripts/cargo.sh`, not plain `cargo`, on macOS), and leave no copies, caches or test builds elsewhere on the computer.
 - buddi and blankr. can be installed together: they must never share data, shortcuts, window titles or login entries.
 - Never delete people's notes, history or settings.
 

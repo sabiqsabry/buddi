@@ -1,4 +1,6 @@
 target/
+# Downloaded libraries, kept with the project (see scripts/cargo-env.sh)
+.cargo-home/
 dist/
 test-results/
 *.dmg

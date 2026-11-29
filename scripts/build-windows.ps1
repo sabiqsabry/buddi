@@ -1,7 +1,7 @@
 # Builds the Windows downloads into dist\:
-#   buddi-<version>-Windows-Setup.exe    the installer
-#   buddi-<version>-Windows-portable.zip the same program, no installation
-# plus a copy of the installer under the fixed name buddi-Windows-Setup.exe.
+#   buddi-<version>-Windows-x64-Setup.exe    the installer
+#   buddi-<version>-Windows-x64-portable.zip the same program, no installation
+# plus a copy of each under a fixed name, without the version.
 #
 # Needs Rust, the Visual Studio C++ build tools and NSIS (https://nsis.sourceforge.io).
 $ErrorActionPreference = "Stop"
@@ -26,14 +26,15 @@ Remove-Item (Join-Path $dist "portable") -Recurse -Force -ErrorAction SilentlyCo
 New-Item -ItemType Directory -Force $portable | Out-Null
 Copy-Item (Join-Path $binaries "buddi.exe") $portable
 Copy-Item THIRD_PARTY_NOTICES.md $portable
-$zip = Join-Path $dist "buddi-$version-Windows-portable.zip"
+$zip = Join-Path $dist "buddi-$version-Windows-x64-portable.zip"
 Compress-Archive -Path $portable -DestinationPath $zip -Force
 Remove-Item (Join-Path $dist "portable") -Recurse -Force
 
-$setup = Join-Path $dist "buddi-$version-Windows-Setup.exe"
+$setup = Join-Path $dist "buddi-$version-Windows-x64-Setup.exe"
 & $makensis /V2 /INPUTCHARSET UTF8 "/DVERSION=$version" "/DBINARIES=$binaries" "/DOUTPUT=$setup" `
     (Join-Path $root "packaging\windows\installer.nsi")
 if ($LASTEXITCODE) { throw "The installer could not be made." }
-Copy-Item $setup (Join-Path $dist "buddi-Windows-Setup.exe")
+Copy-Item $setup (Join-Path $dist "buddi-Windows-x64-Setup.exe") -Force
+Copy-Item $zip (Join-Path $dist "buddi-Windows-x64-portable.zip") -Force
 
 Get-ChildItem $dist -File | Select-Object Name, @{ n = "MB"; e = { [math]::Round($_.Length / 1MB, 2) } }

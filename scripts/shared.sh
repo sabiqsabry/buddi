@@ -11,9 +11,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+. scripts/cargo-env.sh
 URL="https://github.com/sabiqsabry/blankr"
-# Becomes main once the Rust version of blankr. is merged there.
-BRANCH="${BLANKR_BRANCH:-rust-rewrite}"
+BRANCH="${BLANKR_BRANCH:-main}"
 
 case "${1:-}" in
   branch)

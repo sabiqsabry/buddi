@@ -16,8 +16,11 @@ function Check($condition, [string] $what) {
 }
 
 function Install {
-    $process = Start-Process (Resolve-Path $Setup) -ArgumentList "/S" -PassThru -Wait
-    Check ($process.ExitCode -eq 0) "the installer succeeds"
+    # Not -Wait: that also waits for the copy of buddi the installer leaves running.
+    $process = Start-Process (Resolve-Path $Setup) -ArgumentList "/S" -PassThru
+    $null = $process.Handle   # So that ExitCode is available afterwards.
+    $done = $process.WaitForExit(120000)
+    Check ($done -and $process.ExitCode -eq 0) "the installer succeeds"
 }
 
 function Running { @(Get-Process buddi -ErrorAction SilentlyContinue) }

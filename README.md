@@ -8,12 +8,19 @@ A small productivity companion in your **macOS** menu bar or **Windows** system 
 
 buddi is the panel from [blankr.](https://github.com/sabiqsabry/blankr) as an app of its own, without the text editor. The two share their code, so they get the same improvements.
 
-## Download
+## Download and install
 
-| | |
+| Your computer | Download |
 |---|---|
-| macOS 13 or later (Apple silicon and Intel) | [buddi-macOS.dmg](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-macOS.dmg) |
-| Windows 10 or 11 (64-bit) | [buddi-Windows-Setup.exe](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-Setup.exe) |
+| **Mac**, macOS 13 or later, Apple silicon or Intel | [buddi-macOS-universal.dmg](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-macOS-universal.dmg) |
+| **Windows** 10 or 11, x64 (Arm PCs need Windows 11, which runs it by emulation) | [buddi-Windows-x64-Setup.exe](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-x64-Setup.exe) |
+| Windows, without installing, x64 | [buddi-Windows-x64-portable.zip](https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-x64-portable.zip) |
+
+[All releases and checksums](https://github.com/sabiqsabry/buddi/releases)
+
+**Install.** macOS: open the disk image and drag **buddi** into Applications. Windows: run the installer (your account only, no administrator rights), or unpack the portable zip.
+
+If you use blankr., you already have this panel inside it and don't need buddi.
 
 **First launch.** The builds are not signed with a paid developer certificate, so both systems warn once.
 
@@ -86,13 +93,15 @@ You need [Rust](https://rustup.rs) 1.90 or later.
 
 ```bash
 # macOS (needs Xcode's command line tools and actool)
-scripts/build-macos.sh --universal --dmg      # dist/buddi-<version>-macOS.dmg
+scripts/build-macos.sh --universal --dmg      # dist/buddi-<version>-macOS-universal.dmg
 ```
 
 ```powershell
 # Windows (needs the Visual Studio C++ build tools and NSIS)
-pwsh scripts/build-windows.ps1                # dist\buddi-<version>-Windows-Setup.exe
+pwsh scripts/build-windows.ps1                # dist\buddi-<version>-Windows-x64-Setup.exe
 ```
+
+On a Mac, use `scripts/cargo.sh` wherever you would type `cargo`. It keeps every downloaded library, the shared blankr. code included, in `.cargo-home/` inside this folder, so the project builds from wherever it lives (an external drive included) and needs no copy of blankr. beside it. Only the Rust toolchain and Xcode's tools come from the computer. Run `scripts/cargo.sh fetch --locked` once to be able to build offline.
 
 See [how the code is shared](docs/shared-code.md), [the brand](docs/brand.md) and [how to release](docs/releasing.md).
 

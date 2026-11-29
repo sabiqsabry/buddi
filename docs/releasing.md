@@ -1,45 +1,65 @@
 # Releasing
 
-buddi has its own version number and releases, independent of blankr.
+Visitors download from GitHub Releases; the website links straight to the files. Pushing a version tag does the whole release.
 
-1. Decide whether to move the shared code first: `scripts/update-shared.sh` (see [shared code](shared-code.md)).
-2. Set the new version in `Cargo.toml` and run `cargo check` so `Cargo.lock` follows.
-3. On macOS, raise the default build number in `scripts/build-macos.sh`.
-4. Commit, then tag and push:
+## Steps
+
+0. Decide whether to move the shared code first: `scripts/update-shared.sh` (see [shared code](shared-code.md)).
+1. Set the new version in `Cargo.toml` and run `scripts/cargo.sh check` so `Cargo.lock` follows.
+2. On macOS, raise the default build number in `scripts/build-macos.sh`.
+3. `update-shared.sh` rewrites the third-party notices; after other dependency changes, run the same script it uses.
+4. Write `docs/release-notes/vX.Y.Z.md`: what changed, downloads, install steps, limitations. The release fails without it.
+5. Commit to `main`, push, and wait for **CI** to pass.
+6. Tag that commit and push the tag:
 
    ```bash
-   git tag v1.0.0 && git push origin main v1.0.0
+   git tag vX.Y.Z && git push origin vX.Y.Z
    ```
 
-The **Release** workflow builds and tests both systems, then publishes a GitHub Release with:
+7. Watch the **Release** workflow. It builds and tests both systems, publishes the release, then **Verify release** downloads the published files and installs and starts them on an Apple silicon Mac, an Intel Mac, Windows x64 and Windows on Arm.
 
-| File | Use |
+If a release is wrong, fix it and release the next patch version; do not replace files under an existing version.
+
+## Versions and names
+
+Versions are `MAJOR.MINOR.PATCH`; tags add a `v`; release titles are `buddi X.Y.Z`. File names say the system and processor:
+
+| File | For |
 |---|---|
-| `buddi-macOS.dmg`, `buddi-<version>-macOS.dmg` | macOS download |
-| `buddi-Windows-Setup.exe`, `buddi-<version>-Windows-Setup.exe` | Windows installer |
-| `buddi-<version>-Windows-portable.zip` | Windows without installing |
-| `SHA256SUMS.txt` | Checksums |
+| `buddi-macOS-universal.dmg` | macOS 13+, Apple silicon and Intel |
+| `buddi-Windows-x64-Setup.exe` | Windows installer, x64 |
+| `buddi-Windows-x64-portable.zip` | Windows without installing, x64 |
+| the same three with the version, `buddi-X.Y.Z-…` | keeping a particular version |
+| `SHA256SUMS.txt` | checksums |
 
-## The website
+## Website links
 
-Download links to the fixed names always serve the newest release:
+These always serve the newest release, so the website never changes:
 
 ```
-https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-macOS.dmg
-https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-Setup.exe
+https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-macOS-universal.dmg
+https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-x64-Setup.exe
+https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-x64-portable.zip
 ```
 
-**These links work for visitors only while the repository is public.** While it is private, host the files with the website instead.
+**Never rename the files without a version in their name.** Links outside this repository depend on them.
 
-Logo files for the website are in `assets/brand`.
+## Shared changes
+
+The panel is written in blankr. A shared change is finished only when both products have it: release blankr. there, then here move the pin with `scripts/update-shared.sh <commit>`, test, and release buddi (its own version number, usually a patch).
 
 ## Signing
 
-Builds are signed ad hoc on macOS and not signed on Windows, so each shows a warning on first launch. Removing the warnings needs an Apple Developer ID with notarisation, and a Windows code-signing certificate.
+Builds are signed ad hoc on macOS and not signed on Windows, so each system warns on first launch (see the README).
+
+| To remove the warning | Needs | Where it goes |
+|---|---|---|
+| macOS | Apple Developer Program membership, a Developer ID Application certificate, hardened runtime and notarisation | `build-macos.sh` and `ci.yml`, with secrets in GitHub |
+| Windows | A code-signing certificate or a signing service | `build-windows.ps1` and `ci.yml`; SmartScreen reputation still builds up over time |
 
 ## Updating an installation
 
-- macOS: quit buddi from its menu, then drag the new app over the old one.
+- macOS: quit buddi from its settings, then drag the new app over the old one.
 - Windows: run the new installer. It closes the running app first.
 
-Notes, history and settings are kept.
+Notes, history and settings are kept. There is no automatic updater.

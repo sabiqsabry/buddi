@@ -9,6 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+. scripts/cargo-env.sh
 URL="https://github.com/sabiqsabry/blankr"
 
 rev="${1:-$(git ls-remote "$URL" "refs/heads/$(scripts/shared.sh branch)" | cut -f1)}"
