@@ -8,6 +8,10 @@ A small productivity companion in your **macOS** menu bar or **Windows** system 
 
 buddi is the panel from [blankr.](https://github.com/sabiqsabry/blankr) as an app of its own, without the text editor. The two share their code, so they get the same improvements.
 
+[![buddi video: one click in the menu bar opens quick notes, clipboard history, a system monitor, screen and audio recording, and utilities](docs/media/buddi-launch.jpg)](docs/media/buddi-launch.mp4)
+
+<sub>▶ [Watch the 40-second video (MP4)](docs/media/buddi-launch.mp4).</sub>
+
 ## Download and install
 
 | Your computer | Download |
