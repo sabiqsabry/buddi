@@ -58,6 +58,20 @@ Check ((Running).Count -eq 1) "only one copy runs"
 Install   # Over a running copy, as an update does.
 Check (Wait-For { -not (Get-Process -Id $first -ErrorAction SilentlyContinue) }) "updating closes the running copy first"
 
+# The command the installer uses returns only once buddi has gone, so that its file can
+# be replaced or removed.
+Check (Wait-For { (Running).Count -eq 1 }) "the updated copy starts"
+Start-Sleep -Seconds 3
+$running = (Running)[0]
+$null = $running.Handle
+$quit = Start-Process $program -ArgumentList "--quit" -PassThru
+$null = $quit.Handle
+Check ($quit.WaitForExit(90000)) "--quit finishes"
+Check ($running.HasExited) "and returns only once buddi has closed"
+Start-Process $program -ArgumentList "--login"
+Check (Wait-For { (Running).Count -eq 1 }) "it starts again"
+Start-Sleep -Seconds 3   # Removed while it runs.
+
 Start-Process (Join-Path $folder "Uninstall.exe") -ArgumentList "/S" -Wait
 # The uninstaller continues from a temporary copy of itself.
 Wait-For { -not (Test-Path $folder) -and -not (Test-Path $uninstall) } 30 | Out-Null
