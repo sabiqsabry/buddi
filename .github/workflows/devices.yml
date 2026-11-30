@@ -1,0 +1,44 @@
+# Recording with real permissions and a real input, on GitHub's machines, with the
+# script of the pinned shared code. Kept apart from the release build: it changes the
+# machine.
+name: Real recording
+
+on:
+  push:
+    branches: [main, "check/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST: "1.90"
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
+      - name: Build the test copy
+        run: BUDDI_TEST_HOOKS=1 BUDDI_BUNDLE_ID=com.buddi.test scripts/build-macos.sh
+      - name: Ask, refuse and allow
+        timeout-minutes: 15
+        run: >
+          "$(scripts/shared.sh path)/scripts/test-macos-permissions.sh"
+          dist/buddi.app com.buddi.test permission-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: permission-results-${{ matrix.os }}
+          path: permission-results/
+          if-no-files-found: ignore

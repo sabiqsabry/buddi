@@ -40,7 +40,7 @@ CI builds both systems and drives the Windows app with the shared `scripts/test-
 
 Visitors download from GitHub Releases, and the owner's website links to the files directly. Follow [docs/releasing.md](docs/releasing.md):
 
-- Version in `Cargo.toml`, notes in `docs/release-notes/vX.Y.Z.md`, CI green on `main`, then push the tag `vX.Y.Z`. The workflow publishes and then verifies the downloads; the release is done when **Verify release** passes.
+- Version in `Cargo.toml`, notes in `docs/release-notes/vX.Y.Z.md`, **CI** and **Real recording** green on `main`, then push the tag `vX.Y.Z`. The workflow publishes and then verifies the downloads; the release is done when **Verify release** passes.
 - Never rename `buddi-macOS-universal.dmg`, `buddi-Windows-x64-Setup.exe` or `buddi-Windows-x64-portable.zip`: website links depend on them.
 - A change to shared code is finished only when both products are updated, tested and released.
 

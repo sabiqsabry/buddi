@@ -1,6 +1,6 @@
 [package]
 name = "buddi"
-version = "1.1.0"
+version = "1.1.1"
 edition = "2024"
 rust-version = "1.90"
 authors = ["Sabiq Sabry"]
@@ -9,7 +9,7 @@ publish = false
 
 # The panel itself, shared with blankr. Move to a newer one with scripts/update-shared.sh.
 [dependencies]
-blankr-panel = { git = "https://github.com/sabiqsabry/blankr", rev = "a470b86b3bcf637b0627802832c1ac05c5dfba4c" }
+blankr-panel = { git = "https://github.com/sabiqsabry/blankr", rev = "f4ce09c63f9d4ee674e7360c36646cd0dd50ca23" }
 
 [features]
 # Lets automated tests use a private clipboard and open the panel without taking focus.
