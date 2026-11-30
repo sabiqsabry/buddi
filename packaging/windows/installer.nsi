@@ -4,6 +4,7 @@
 Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
+!include "LogicLib.nsh"
 
 !ifndef VERSION
   !error "Pass /DVERSION=x.y.z"
@@ -49,6 +50,33 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${PUBLISHER}. All rights reserved."
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
 
+; A program can stay locked for a moment after it has closed: Windows on Arm holds on to
+; one while preparing it for next time. These wait for up to half a minute.
+!macro WaitUntilFree FILE
+  ${If} ${FileExists} "${FILE}"
+    ${For} $R0 1 60
+      ClearErrors
+      FileOpen $R1 "${FILE}" a
+      ${IfNot} ${Errors}
+        FileClose $R1
+        ${ExitFor}
+      ${EndIf}
+      Sleep 500
+    ${Next}
+  ${EndIf}
+!macroend
+
+!macro Remove FILE
+  ${For} $R0 1 60
+    ClearErrors
+    Delete "${FILE}"
+    ${IfNot} ${Errors}
+      ${ExitFor}
+    ${EndIf}
+    Sleep 500
+  ${Next}
+!macroend
+
 ; Asks a running copy to close before its file is replaced or removed.
 !macro CloseBuddi
   IfFileExists "$INSTDIR\buddi.exe" 0 +2
@@ -58,6 +86,7 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${PUBLISHER}. All rights reserved."
 Section "buddi"
   !insertmacro CloseBuddi
   SetOutPath "$INSTDIR"
+  !insertmacro WaitUntilFree "$INSTDIR\buddi.exe"
   File "${BINARIES}\buddi.exe"
   File "..\..\THIRD_PARTY_NOTICES.md"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -82,7 +111,7 @@ SectionEnd
 ; Removes the program. Notes, history and settings in %APPDATA%\buddi are kept.
 Section "Uninstall"
   !insertmacro CloseBuddi
-  Delete "$INSTDIR\buddi.exe"
+  !insertmacro Remove "$INSTDIR\buddi.exe"
   Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"

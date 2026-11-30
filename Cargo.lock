@@ -111,7 +111,7 @@ dependencies = [
 
 [[package]]
 name = "buddi"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "blankr-panel",
  "winresource",
