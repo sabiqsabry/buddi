@@ -5,3 +5,6 @@ dist/
 test-results/
 *.dmg
 .DS_Store
+
+# Launch-video workspace (the finished video lives in docs/media/)
+brag-output/
