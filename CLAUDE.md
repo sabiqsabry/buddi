@@ -6,7 +6,7 @@
 |---|---|---|
 | What it is | The productivity panel on its own | Text editor with the same panel inside |
 | Editor | No | Yes |
-| Panel: Quick Notes, Clipboard History, System Monitor, Screen Recorder, Other | Yes | Yes |
+| Panel: Quick Notes, Clipboard History, System Monitor, Recorder, Other | Yes | Yes |
 | Name, icon, app id, version, releases | Its own | Its own |
 | App id | `com.buddi.app` | `com.blankr.app` |
 
@@ -47,7 +47,7 @@ Visitors download from GitHub Releases, and the owner's website links to the fil
 ## Safety
 
 - Test a Mac copy under a separate bundle id. Never change the system appearance, start a real event tap or keyboard hook, take focus or cover the user's work.
-- Recorder tests on someone's computer must not capture what is on their screen or write to their Desktop: use `CFFIXED_USER_HOME` and `BLANKR_TEST_DESKTOP_ONLY=1` (test builds only).
+- Recorder tests on someone's computer must not capture what is on their screen, listen to their microphone or write to their Desktop: use `CFFIXED_USER_HOME` and `BLANKR_TEST_DESKTOP_ONLY=1` (test builds only). Test builds make up their sound; never set `BLANKR_TEST_MICROPHONE=real` there.
 - Test hooks must never ship.
 - Keep downloads and build output inside the project folder (`scripts/cargo.sh`, not plain `cargo`, on macOS), and leave no copies, caches or test builds elsewhere on the computer.
 - buddi and blankr. can be installed together: they must never share data, shortcuts, window titles or login entries.
