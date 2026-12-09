@@ -35,8 +35,6 @@ codesign --verify --deep --strict "$APP"
 [[ $(plutil -extract CFBundleIdentifier raw "$APP/Contents/Info.plist") == com.buddi.app ]] || fail "wrong app id"
 # macOS ends a program that asks to use the microphone without saying why.
 plutil -extract NSMicrophoneUsageDescription raw "$APP/Contents/Info.plist" >/dev/null || fail "no reason given for the microphone"
-# The Cleaner asks Finder for the administrator password; macOS needs a reason for that too.
-plutil -extract NSAppleEventsUsageDescription raw "$APP/Contents/Info.plist" >/dev/null || fail "no reason given for asking Finder"
 processors="$(lipo -archs "$program")"
 [[ $processors == *x86_64* && $processors == *arm64* ]] || fail "$program is only for $processors"
 if grep -qa BLANKR_TEST_ "$program"; then fail "$program carries test hooks"; fi

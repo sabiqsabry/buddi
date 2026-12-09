@@ -11,7 +11,7 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 [[package]]
 name = "blankr-core"
 version = "2.2.0"
-source = "git+https://github.com/sabiqsabry/blankr?rev=e02f523558685eba771dbc1dd61a75ec3b0ee744#e02f523558685eba771dbc1dd61a75ec3b0ee744"
+source = "git+https://github.com/sabiqsabry/blankr?rev=b4822d4fdd50eb2c73bfb33903c7160099ba1bba#b4822d4fdd50eb2c73bfb33903c7160099ba1bba"
 dependencies = [
  "pulldown-cmark",
  "serde",
@@ -21,7 +21,7 @@ dependencies = [
 [[package]]
 name = "blankr-monitor"
 version = "2.2.0"
-source = "git+https://github.com/sabiqsabry/blankr?rev=e02f523558685eba771dbc1dd61a75ec3b0ee744#e02f523558685eba771dbc1dd61a75ec3b0ee744"
+source = "git+https://github.com/sabiqsabry/blankr?rev=b4822d4fdd50eb2c73bfb33903c7160099ba1bba#b4822d4fdd50eb2c73bfb33903c7160099ba1bba"
 dependencies = [
  "libc",
  "objc2",
@@ -33,7 +33,7 @@ dependencies = [
 [[package]]
 name = "blankr-panel"
 version = "2.2.0"
-source = "git+https://github.com/sabiqsabry/blankr?rev=e02f523558685eba771dbc1dd61a75ec3b0ee744#e02f523558685eba771dbc1dd61a75ec3b0ee744"
+source = "git+https://github.com/sabiqsabry/blankr?rev=b4822d4fdd50eb2c73bfb33903c7160099ba1bba#b4822d4fdd50eb2c73bfb33903c7160099ba1bba"
 dependencies = [
  "blankr-core",
  "blankr-monitor",
@@ -54,7 +54,7 @@ dependencies = [
 [[package]]
 name = "blankr-recorder"
 version = "2.2.0"
-source = "git+https://github.com/sabiqsabry/blankr?rev=e02f523558685eba771dbc1dd61a75ec3b0ee744#e02f523558685eba771dbc1dd61a75ec3b0ee744"
+source = "git+https://github.com/sabiqsabry/blankr?rev=b4822d4fdd50eb2c73bfb33903c7160099ba1bba#b4822d4fdd50eb2c73bfb33903c7160099ba1bba"
 dependencies = [
  "block2",
  "dispatch2",
@@ -75,7 +75,7 @@ dependencies = [
 [[package]]
 name = "blankr-store"
 version = "2.2.0"
-source = "git+https://github.com/sabiqsabry/blankr?rev=e02f523558685eba771dbc1dd61a75ec3b0ee744#e02f523558685eba771dbc1dd61a75ec3b0ee744"
+source = "git+https://github.com/sabiqsabry/blankr?rev=b4822d4fdd50eb2c73bfb33903c7160099ba1bba#b4822d4fdd50eb2c73bfb33903c7160099ba1bba"
 dependencies = [
  "regex-lite",
  "rusqlite",
@@ -86,7 +86,7 @@ dependencies = [
 [[package]]
 name = "blankr-ui"
 version = "2.2.0"
-source = "git+https://github.com/sabiqsabry/blankr?rev=e02f523558685eba771dbc1dd61a75ec3b0ee744#e02f523558685eba771dbc1dd61a75ec3b0ee744"
+source = "git+https://github.com/sabiqsabry/blankr?rev=b4822d4fdd50eb2c73bfb33903c7160099ba1bba#b4822d4fdd50eb2c73bfb33903c7160099ba1bba"
 dependencies = [
  "blankr-core",
  "block2",
