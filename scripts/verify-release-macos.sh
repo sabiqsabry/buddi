@@ -40,6 +40,17 @@ processors="$(lipo -archs "$program")"
 if grep -qa BLANKR_TEST_ "$program"; then fail "$program carries test hooks"; fi
 echo "The download is complete, signed, version $VERSION, for Apple silicon and Intel."
 
+# macOS keeps permissions across updates only for a requirement that names the signing
+# certificate (docs/signing.md). A warning, not a failure: older releases are ad hoc.
+for bundle in "$APP"; do
+  requirement="$(codesign -dr - "$bundle" 2>/dev/null | sed -n 's/^#* *designated => //p')"
+  echo "Identity macOS will remember for $(basename "$bundle"): $requirement"
+  if [[ $requirement != *"certificate leaf"* ]]; then
+    warning="$(basename "$bundle") is not signed with the certificate: an update loses its permissions"
+    if [[ -n ${GITHUB_ACTIONS:-} ]]; then echo "::warning::$warning"; else echo "WARNING: $warning" >&2; fi
+  fi
+done
+
 if [[ -n ${CI:-} ]]; then
   "$program" &
   started=$!
