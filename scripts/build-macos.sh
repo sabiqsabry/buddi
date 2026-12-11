@@ -34,7 +34,7 @@ for argument in "$@"; do
 done
 
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
-BUILD="${BUDDI_BUILD:-6}"
+BUILD="${BUDDI_BUILD:-7}"
 BUNDLE_ID="${BUDDI_BUNDLE_ID:-com.buddi.app}"
 export MACOSX_DEPLOYMENT_TARGET=13.0
 TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"

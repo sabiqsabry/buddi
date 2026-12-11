@@ -13,6 +13,8 @@ blankr. repository                      buddi repository
 
 `src/main.rs` is the whole program: it names the product. Everything that differs between the two (name, app id, data folder, default shortcuts, whether there is an editor) is one small table in `crates/ui/src/product.rs`.
 
+blankr.'s panel is an app inside blankr.app with the editor's identifier, and a small program of its own is its login item (`login_helper` in that table). buddi is a single app and is its own login item, so none of that packaging applies here.
+
 ## Why pin a commit
 
 A release of buddi is built from exactly the code that was tested with it. Nothing changes under it until someone moves the pin.
@@ -42,7 +44,7 @@ The two can be installed side by side. They keep separate data, settings and log
 
 | | buddi | blankr. panel |
 |---|---|---|
-| App id | `com.buddi.app` | `com.blankr.app.panel` |
+| App id | `com.buddi.app` | `com.blankr.app` (shared with its editor) |
 | Data on macOS | `~/Library/Application Support/buddi` | `~/Library/Application Support/Blankr` |
 | Data on Windows | `%APPDATA%\buddi` | `%APPDATA%\Blankr` |
 | Clipboard history | ⌃⇧⌘V / Ctrl+Alt+Shift+V | ⌃⌘V / Ctrl+Alt+V |

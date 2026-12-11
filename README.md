@@ -50,7 +50,7 @@ Click the buddi icon to open it. It closes when you click the icon again, press 
 | Clipboard history | ⌃⇧⌘V | Ctrl+Alt+Shift+V |
 | Quick notes | ⌃⇧⌘N | Ctrl+Alt+Shift+N |
 
-In clipboard history: arrows to move, Return to copy, ⌥Return / Alt+Enter to paste, ⌘1–9 / Ctrl+1–9 to pick, ⌥P / Alt+P to pin.
+In clipboard history: click an entry (or press Return, or ⌘1–9 / Ctrl+1–9) and it is pasted where you were typing; arrows to move, ⌥Return / Alt+Enter to paste, ⌥P / Alt+P to pin. To only copy, switch off **Paste straight away after choosing** in the settings, or use **Copy** in an entry's menu. (Updating keeps the choice you had.)
 
 **Cleaning Mode ends** when you hold both ⌘ keys (macOS) or both Shift keys (Windows) for three seconds, when its time runs out, or when the screen locks or sleeps.
 
